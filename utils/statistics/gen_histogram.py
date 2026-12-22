@@ -39,7 +39,7 @@ for table in tables:
 
 print(f"results: {results}")
 
-output_file = f"{folder_path}/statistics/{args.usage}/{args.db}/gen_histogram{args.bs}.pkl"
+output_file = f"{folder_path}/statistics/{args.usage}/{args.db}/histogram{args.bs}.pkl"
 print('output file path:', output_file)            
 if not os.path.exists(os.path.dirname(output_file)):
     os.makedirs(os.path.dirname(output_file))

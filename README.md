@@ -98,3 +98,10 @@ python finetune.py --dataset genome --query_hidden_dim 512 --final_hidden_dim 10
 ```
 
 You can finetune the pretrained model with preferred parameters on your specific finetune datasets. It is important to note that features of the finetune datasets need to be available in the `setup/features` directory. For more details, please refer to the **Setup** section.
+
+## Revision Notes
+
+- **Updated Full Paper (`PRICE_full_paper.pdf`)**: Synchronized with the updated full version (including single-table evaluation setup note, strict Q-error lower-bounding, and Appendix H deduplicated finetuning verification).
+- **Q-Error Calculation (`utils/model/qerror.py`)**: Updated from additive `+ 1.0` smoothing to standard lower-bound clamping (`np.maximum(..., 1.0)`) to avoid divide-by-zero without shifting valid cardinalities.
+- **Finetuning Workloads (`datas/workloads/finetune/*/workloads.sql`)**: Removed all canonically equivalent test queries/subqueries (under join-equality transitive closure) to ensure strict train-test isolation. Note that `results/model_params.pth` is the original pretrained checkpoint from the 26 disjoint pretraining databases.
+- **Evaluation Protocol & Bug Fixes**: `benchmark/e2e.py` and `benchmark/perror.py` uniformly supply ground-truth single-table cardinalities across all evaluated CardEst methods during plan generation since PRICE estimates multi-table joins. Restored missing filter predicates on two test SQL lines (`ergastf1` `@57-23@` and `stats` `@134-27@`), fixed the `gen_histogram.sh` typo in `utils/statistics/README.md`, and aligned histogram output filenames (`histogram{bs}.pkl`).

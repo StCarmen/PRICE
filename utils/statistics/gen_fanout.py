@@ -28,7 +28,7 @@ print("------------------load table------------------")
 tables = load_table_datas(folder_path, args.db, abbrev, tbls_cols_types)
 
 # load hisgram
-histogram_file = f"{folder_path}/statistics/{args.usage}/{args.db}/gen_histogram{args.bs}.pkl"
+histogram_file = f"{folder_path}/statistics/{args.usage}/{args.db}/histogram{args.bs}.pkl"
 assert os.path.exists(histogram_file)
 with open(histogram_file, 'rb') as f:
     histogram = pickle.load(f)

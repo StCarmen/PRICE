@@ -3,7 +3,7 @@
 We provide files for generating statistics in this directory. In the process of generating statistics, PostgresSQL is not required. The statistics can be generated with the scripts below:
 
 ```shell
-sh gen_hisogram.sh
+sh gen_histogram.sh
 sh gen_summary.sh
 sh gen_fanout.sh
 sh gen_size.sh

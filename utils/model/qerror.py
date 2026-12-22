@@ -18,8 +18,8 @@ def compute_percentile_q_error(preds, labels, cuda, do_scale, percentile, min_va
     if do_scale:
         preds = np.exp(preds - 1) - 1
         labels = np.exp(labels - 1) - 1
-    preds = preds.astype(np.float64) + min_val
-    labels = labels.astype(np.float64) + min_val
+    preds = np.maximum(preds.astype(np.float64), min_val)
+    labels = np.maximum(labels.astype(np.float64), min_val)
 
     q_errors = np.maximum(labels / preds, preds / labels)
     q_errors = np.nan_to_num(q_errors, nan=np.inf)
